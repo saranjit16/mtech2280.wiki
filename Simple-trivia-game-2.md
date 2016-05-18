@@ -1,0 +1,34 @@
+import sys
+import random
+
+class Question(object):
+    def. __in it__(self, question, answer, options):
+        self. Question = question
+        self. Answer = answer
+        self. Options = options
+
+    def. ask(self):
+        print self. Question + "?"
+        for n, option in enumerate(self. Options):
+            print "%d) %s" % (n + 1, option)
+
+        response = int(sys.stdin.readline().strip())   # answers are integers
+        if response == self.answer:
+            print "CORRECT"
+        else:
+            print "wrong"
+
+questions = [
+    Question("How many legs on a horse", 4, ["one", "two", "three", "four", "five"]),
+    Question("How many wheels on a bicycle", 2, ["one", "two", "three", "twenty-six"]),
+
+    # more verbose formatting
+    Question(question="What color is a swan in Australia",
+             answer=1,
+             options=["black", "white", "pink"]),    # the last one can have a comma, too
+    ]
+
+random. Shuffle(questions)    # randomizes the order of the questions
+
+for question in questions:
+    question. Ask()
